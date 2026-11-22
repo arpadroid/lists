@@ -158,7 +158,7 @@ export const CustomTemplate = {
                         {image}
                         <span class="listItem__titleWrapper">{title}{subtitle}</span>
                     </div>
-                    <arpa-node tag="truncate-text" name="content" name="content" max-lines="2" is-content></arpa-node>
+                    <arpa-node tag="truncate-text" name="content" max-lines="2" is-content></arpa-node>
                     {tags}
                 </template>
                 <list-item ${$attr(args)}> ${content} ${tags} </list-item>
