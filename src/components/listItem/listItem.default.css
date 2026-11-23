@@ -4,6 +4,7 @@
     --listItem-image-gap: 1rem;
     --listItem-hover-color: var(--color-primary);
     --listItem-padding: 0.25rem 0;
+    --listItem-border-radius: 0.25rem;
 }
 
 .listItem {
@@ -12,6 +13,7 @@
     gap: var(--listItem-gap);
     align-items: center;
     width: 100%;
+    border-radius: var(--listItem-border-radius, 0.25rem);
     transition: var(--theme-transition);
 }
 
@@ -76,7 +78,7 @@
     flex: 1 1 auto;
     flex-flow: row wrap;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--listItem-gap);
     align-self: flex-start;
     min-width: 100%;
     max-width: 100%;
@@ -88,21 +90,20 @@
 
 .listItem__contentHeader__top {
     .iconButton {
-        --size: 2rem;
+        --size: 2.5rem;
     }
 
     .listItem__checkboxContainer {
-        width: 2rem;
-        height: 2rem;
+        width: 2.5rem;
+        height: 2.5rem;
     }
-
-    padding-right: 0.5rem;
 
     display: flex;
     flex: 1 1 auto;
-    gap: 0.75rem;
+    gap: var(--list-control-gap);
     align-items: center;
     width: 100%;
+    padding-right: var(--list-control-gap);
 }
 
 .listItem__rhs {
@@ -137,10 +138,10 @@
 }
 
 .listItem__subtitle {
+    padding: 0.25rem;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.4rem;
-    padding: 0.25rem;
     color: var(--grey-750);
 }
 
@@ -182,12 +183,10 @@ button.listItem__main {
 /** --- Elements --- */
 
 .listItem__image {
-    flex: 1 1 40%;
-    align-self: flex-start;
-    min-width: 2rem;
-    max-width: 15rem;
+    flex: 1 1 50%;
     height: stretch;
-    max-height: 12rem;
+    overflow: hidden;
+    border-radius: var(--listItem-border-radius);
 
     &.image--loading {
         aspect-ratio: 1 / 1;

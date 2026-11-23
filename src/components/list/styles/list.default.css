@@ -1,10 +1,7 @@
-:root {
-    --list-control-gap: 0.5rem;
-}
-
 .arpaList {
-    --list-layout-gap: 0.75rem;
-    --list-items-gap: 0.5rem;
+    --list-layout-gap: .75rem;
+    --list-items-gap: 1rem;
+    --list-control-gap: 0.5rem;
 
     position: relative;
     display: flex;
@@ -28,6 +25,10 @@
         font-weight: 700;
         color: var(--grey-700);
     }
+}
+
+.arpaList__messages:empty {
+    display: none;
 }
 
 /**

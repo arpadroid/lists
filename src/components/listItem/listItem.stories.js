@@ -199,7 +199,7 @@ export const Zones = {
     args: {
         titleIcon: 'auto_awesome',
         titleLink: '#test-link',
-        truncateLines: 2,
+        truncateLines: 1,
         truncateButton: true
     },
     parameters: {
