@@ -203,7 +203,7 @@ button.listItem__main {
 }
 
 .listItem:has(.listItem__image) {
-    .listItem__main {
+    > .listItem__main {
         gap: var(--listItem-image-gap);
     }
 }

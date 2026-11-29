@@ -46,6 +46,7 @@
     flex-direction: row;
     gap: 0.5rem;
     align-items: center;
+    padding-right: var(--list-control-gap)
 }
 
 .arpaList__heading {

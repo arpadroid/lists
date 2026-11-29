@@ -682,7 +682,7 @@ class List extends ArpaElement {
      * @param {ListItemConfigType[]} items
      * @param {import('@arpadroid/ui').ArpaElementContentNodeType} [container]
      */
-    renderItems(items = this.getItems(), container = this.nodes.items || this) {
+    renderItems(items = this.getItems(), container = this.itemsNode || this) {
         appendNodes(
             container,
             items.filter(item => !item?.node?.isConnected).map(item => this.createItem(item))
