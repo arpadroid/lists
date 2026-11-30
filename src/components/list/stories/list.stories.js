@@ -27,7 +27,6 @@ const ListStory = {
         id: 'static-list',
         title: '',
         hasMessages: true,
-        hasItemsTransition: true,
         hasInfo: true,
         hasResource: true,
         views: ['grid', 'list', 'list-compact', 'grid-compact']

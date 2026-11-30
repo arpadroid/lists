@@ -115,7 +115,7 @@ class ListItem extends ArpaElement {
     }
 
     getLabelText(label = this.getProp('label')) {
-        return label || this.getLabelNode()?.textContent?.trim();
+        return label || this.getLabelNode()?.textContent?.trim() || this.textContent.trim();
     }
 
     getSelectedClass() {
@@ -281,6 +281,7 @@ class ListItem extends ArpaElement {
         };
     }
 
+    /** @returns {Record<string, unknown>} */
     getWrapperAttr() {
         return {
             name: 'main',
