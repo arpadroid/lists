@@ -300,7 +300,7 @@ class List extends ArpaElement {
 
     /**
      * Adds an item to the list.
-     * @param {ListItemConfigType} item
+     * @param {Record<string, unknown>} item
      * @returns { ListItem | ListResourceItemType | Record<string, any>}
      */
     addItem(item) {
@@ -463,7 +463,7 @@ class List extends ArpaElement {
      * @returns {Element[] | null | undefined}
      */
     getItemNodes() {
-        const nodes = (this.nodes.items || this.getContentNode() || this)?.children;
+        const nodes = (this.getContentNode() || this)?.children;
         return Array.from(nodes);
     }
 
