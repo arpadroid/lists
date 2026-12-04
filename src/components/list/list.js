@@ -141,6 +141,7 @@ class List extends ArpaElement {
             hasPager: true,
             hasPreloader: true,
             hasResource: false,
+            hasNoItems: true,
             imageSize: 'list',
             isCollapsed: false,
             itemComponent: ListItem,
@@ -544,16 +545,28 @@ class List extends ArpaElement {
     /**
      * Handles the setting of list items from the list resource.
      * @param {ListItemConfigType[]} items
+     * @param {{ hasItemsTransition?: boolean; useBatcher?: boolean }} options
      */
-    async onResourceSetItems(items = []) {
+    async onResourceSetItems(items = [], options = {}) {
+        const { hasItemsTransition = Boolean(this.hasProp('has-items-transition')), useBatcher = true } = options;
         this.updatePager();
-        const hasItemsTransition = this.hasProp('has-items-transition');
         if (hasItemsTransition) {
             await this.transitionNewItems(items);
-        } else {
+        } else if (useBatcher) {
             this.itemsNode && this.itemsNode.replaceChildren();
             this.addItemsBatched(items);
+        } else {
+            const renderedItems = items.map(item => item.node || this.createItem(item));
+            this.itemsNode?.replaceChildren(...renderedItems);
         }
+        this.shouldRenderNoItems().then(showNoItems => {
+            if (showNoItems && !this.nodes.noItems?.isConnected) {
+                this.editNode('noItems', { locator: { parentNode: this.itemsNode } });
+            } else if (!showNoItems && this.nodes.noItems?.isConnected) {
+                this.nodes.noItems.remove();
+            }
+        });
+
         this.resolveFetch?.(true);
     }
 
@@ -608,6 +621,10 @@ class List extends ArpaElement {
 
     getCurrentPage() {
         return this.listResource?.getCurrentPage();
+    }
+
+    hasActiveFilters() {
+        return this.listResource?.hasActiveFilters();
     }
 
     $renderBlueprint() {
