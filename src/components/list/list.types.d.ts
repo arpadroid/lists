@@ -14,6 +14,7 @@ export type ListConfigType = ArpaElementConfigType & {
     hasPager?: boolean | 'false';
     hasMessages?: boolean | 'false';
     hasPreloader?: boolean | 'false';
+    hasNoItems?: boolean | 'false';
     hasResource?: boolean | 'false';
     heading?: string;
     imageSize?: ListItemImageTypes;

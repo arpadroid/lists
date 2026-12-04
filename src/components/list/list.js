@@ -629,6 +629,16 @@ class List extends ArpaElement {
                     <arpa-node name="noItems" defer="shouldRenderNoItems">
                         <arpa-node name="noItemsIcon" tag="arpa-icon"></arpa-node>
                         <arpa-node name="noItemsContent" tag="span"></arpa-node>
+                        <arpa-node
+                            tag="button"
+                            name="noItemsClearFilters"
+                            class="button--link"
+                            on-click="{clearFilters}"
+                            defer="hasActiveFilters"
+                        >
+                            <span class="button__content">Clear active filters</span>
+                            <arpa-icon>refresh</arpa-icon>
+                        </arpa-node>
                     </arpa-node>
                     <!-- <arpa-node name="preloader" tag="circular-spinner" can-render="hasPreloader"> </arpa-node> -->
                 </arpa-node>
@@ -652,6 +662,10 @@ class List extends ArpaElement {
         `;
     }
 
+    clearFilters() {
+        this.listResource?.clearFilters(true);
+    }
+
     $renderTemplate() {
         if (this.getRenderMode() === 'minimal') {
             return '{items}';
@@ -660,7 +674,10 @@ class List extends ArpaElement {
     }
 
     async shouldRenderNoItems() {
-        await this.onRendered();
+        if (!this.hasProp('hasNoItems')) return false;
+        if (this.listResource?.hasNoItems()) {
+            return true;
+        }
         return this.getItemCount() < 1;
     }
 
