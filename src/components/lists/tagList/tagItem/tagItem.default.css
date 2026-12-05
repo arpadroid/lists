@@ -15,7 +15,7 @@
     overflow: visible;
     color: var(--color);
     background-color: var(--bg-color);
-    border: 0.125rem solid var(--border-color);
+    border: 0.175rem solid var(--border-color);
     border-radius: 0.5rem;
     transition: none;
 
