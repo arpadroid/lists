@@ -681,6 +681,7 @@ class List extends ArpaElement {
 
     clearFilters() {
         this.listResource?.clearFilters(true);
+        this.listResource?.fetch();
     }
 
     $renderTemplate() {
