@@ -51,8 +51,8 @@ class List extends ArpaElement {
         /** @type {ListResource} */
         this.listResource = this.getResource();
         if (!this.listResource) return;
-        this.listResource.on('payload', this._initializeList);
-        this._handleItems();
+        this.listResource.on('payload', this._initializeList, this._unsubscribes);
+        
         const url = this.getProp('url');
         if (url) {
             this.listResource.setUrl(url);
@@ -67,7 +67,9 @@ class List extends ArpaElement {
     getResource() {
         const resource =
             this.listResource ?? this._config.listResource ?? (this.hasResource() && this.instantiateResource());
-        return resource instanceof ListResource ? resource : undefined;
+        if (!(resource instanceof ListResource)) return undefined;
+        resource.setComponent(this);
+        return resource;
     }
 
     /**
@@ -519,15 +521,16 @@ class List extends ArpaElement {
     /**
      * Handles the list items through the list resource events.
      */
-    _handleItems() {
-        this.listResource?.on('add_item', this.onResourceAddItem);
-        this.listResource?.on('add_items', this.onResourceAddItems);
-        this.listResource?.on('remove_items', this.onResourceRemoveItems);
-        this.listResource?.on('remove_item', this.onResourceRemoveItem);
-        this.listResource?.on('items_updated', this.onResourceItemsUpdated);
-        this.listResource?.on('items', this.onResourceSetItems);
-        this.listResource?.on('update_item', payload => payload?.node?.reRender?.());
-        this.listResource?.on('fetch', this.onResourceFetch);
+    subscribeToResource() {
+        const unsubscribes = this._unsubscribes;
+        this.listResource?.on('add_item', this.onResourceAddItem, unsubscribes);
+        this.listResource?.on('add_items', this.onResourceAddItems, unsubscribes);
+        this.listResource?.on('remove_items', this.onResourceRemoveItems, unsubscribes);
+        this.listResource?.on('remove_item', this.onResourceRemoveItem, unsubscribes);
+        this.listResource?.on('items_updated', this.onResourceItemsUpdated, unsubscribes);
+        this.listResource?.on('items', this.onResourceSetItems, unsubscribes);
+        this.listResource?.on('update_item', payload => payload?.node?.reRender?.(), unsubscribes);
+        this.listResource?.on('fetch', this.onResourceFetch, unsubscribes);
     }
 
     onResourceFetch() {
@@ -783,6 +786,17 @@ class List extends ArpaElement {
     // #region Lifecycle
     /////////////////////////
 
+    async $onConnected() {
+        await super.$onConnected();
+        const items = this.listResource?._getItems();
+        const itemTag = this.getProp('item-tag');
+        this.subscribeToResource();
+        if (items?.length && !this.getContentNode()?.querySelector(itemTag)) {
+            await this.onResourceSetItems(/** @type {ListItemConfigType[]} */ (items));
+        }
+        return true;
+    }
+
     _handlePreloading() {
         const hasPreloader = this.hasProp('hasPreloader');
         if (!hasPreloader) return;
@@ -801,7 +815,9 @@ class List extends ArpaElement {
     }
 
     $onDestroy() {
-        this?.listResource?.destroy();
+        if (this.listResource?.getComponent?.() === this) {
+            this.listResource.destroy();
+        }
     }
 
     // #endregion Lifecycle
