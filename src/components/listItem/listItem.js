@@ -527,10 +527,6 @@ class ListItem extends ArpaElement {
     async $onComplete() {
         this._initializeItem();
         this.removeAttribute('link');
-        if (this.hasAttribute('title')) {
-            this._config.title = this.getAttribute('title') || '';
-            this.removeAttribute('title');
-        }
         return true;
     }
 

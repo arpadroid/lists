@@ -52,7 +52,7 @@ class List extends ArpaElement {
         this.listResource = this.getResource();
         if (!this.listResource) return;
         this.listResource.on('payload', this._initializeList, this._unsubscribes);
-        
+
         const url = this.getProp('url');
         if (url) {
             this.listResource.setUrl(url);
@@ -537,10 +537,7 @@ class List extends ArpaElement {
         this.fetchPromise = new Promise(resolve => (this.resolveFetch = resolve));
     }
 
-    /**
-     * Handles the addition of a list item from the list resource.
-     * @param {ListItemConfigType[]} items
-     */
+    /** @param {ListItemConfigType[]} items */
     onResourceAddItems(items = []) {
         this.addItemsBatched(items);
     }
@@ -749,7 +746,6 @@ class List extends ArpaElement {
      */
     async updatePager(node) {
         await this.onRendered();
-        await this.promise;
         node = /** @type {Pager | null} */ (node || this.nodes.pager || this.querySelector('arpa-pager'));
         if (!node) return;
         const currentPage = this.listResource?.getCurrentPage() || 1;
@@ -816,6 +812,7 @@ class List extends ArpaElement {
 
     $onDestroy() {
         if (this.listResource?.getComponent?.() === this) {
+            super.$onDestroy();
             this.listResource.destroy();
         }
     }
