@@ -372,7 +372,7 @@ class ListItem extends ArpaElement {
                             </arpa-node>
                             {checkboxContainer} {nav}
                         </div>
-                        <arpa-node name="subtitle" tag="span"></arpa-node>
+                        {subtitle}
                     </arpa-node>
                     {content}{tags}
                 </arpa-node>
