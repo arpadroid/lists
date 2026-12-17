@@ -26,7 +26,6 @@
     --icon-size: 1.4rem;
 
     position: relative;
-    top: 0.0938rem;
     height: var(--icon-size);
     font-weight: 500;
 }
@@ -153,8 +152,7 @@
 
 .listItem__content {
     padding: var(--listItem-content-padding, 0);
-    font-size: 1rem;
-    line-height: 1.5rem;
+    line-height: 1.2;
     color: var(--grey-650);
 
     p {
