@@ -48,7 +48,7 @@ class List extends ArpaElement {
     }
 
     _initializeListResource() {
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.listResource = this.getResource();
         if (!this.listResource) return;
         this.listResource.on('payload', this._initializeList, this._unsubscribes);

@@ -208,7 +208,7 @@ class ListItem extends ArpaElement {
             /** @type {List} */
             (this._config?.list || (listSelector && getArpaElementMatch(this, el => el.matches(listSelector))));
 
-        /** @type {ListResource} */
+        /** @type {ListResource | undefined} */
         this.listResource = this.list?.listResource;
         if (!this.listResource && typeof this.list?.preProcessNode === 'function') {
             this.list?.preProcessNode(this);
