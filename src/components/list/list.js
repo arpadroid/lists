@@ -783,7 +783,6 @@ class List extends ArpaElement {
     /////////////////////////
 
     async $onConnected() {
-        await super.$onConnected();
         const items = this.listResource?._getItems();
         const itemTag = this.getProp('item-tag');
         this.subscribeToResource();
