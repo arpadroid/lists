@@ -1,31 +1,64 @@
 {
     "name": "@arpadroid/lists",
-    "version": "1.0.0",
-    "description": "A library of web components for building list interfaces featuring search, pagination, views, filters and many other features.",
+    "version": "0.0.1",
+    "description": "Web components for searchable, paginated, data-backed lists and tags",
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
+        "./stories/utils": {
+            "types": "./dist/@types/components/list/stories/list.stories.utils.d.ts",
+            "storybook": "./src/components/list/stories/list.stories.utils.js",
+            "stories": "./src/components/list/stories/list.stories.utils.js"
+        },
+        "./themes/default/default.min.css": "./dist/themes/default/default.min.css",
+        "./themes/dark/dark.min.css": "./dist/themes/dark/dark.min.css",
+        "./themes/mobile/mobile.min.css": "./dist/themes/mobile/mobile.min.css",
         ".": {
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./dist/arpadroid-lists.js"
-        },
-        "./stories/utils": {
-            "types": "./dist/@types/components/list/stories/list.stories.utils.d.ts",
-            "import": "./src/components/list/stories/list.stories.utils.js"
-        },
-        "./stories/list": {
-            "types": "./dist/@types/components/list/stories/list.stories.d.ts",
-            "import": "./src/components/list/stories/list.stories.js"
         }
     },
+    "main": "./dist/arpadroid-lists.js",
     "types": "./dist/@types/types.compiled.d.ts",
+    "customElements": "./custom-elements.json",
     "type": "module",
+    "sideEffects": true,
+    "files": [
+        "dist/arpadroid-lists.js",
+        "dist/@types",
+        "!dist/@types/**/*.js",
+        "!dist/@types/**/*.mjs",
+        "!dist/@types/**/*.test.*",
+        "!dist/@types/**/*.stories.*",
+        "!dist/@types/**/stories",
+        "!dist/@types/mockData",
+        "!dist/@types/themes",
+        "!dist/@types/arpadroid.config.*",
+        "!dist/@types/rollup.config.*",
+        "dist/@types/components/list/stories/list.stories.utils.d.ts",
+        "dist/@types/components/list/stories/list.stories.types.d.ts",
+        "dist/i18n",
+        "dist/lang",
+        "src/components/list/stories/list.stories.utils.js",
+        "src/mockData/artists.json",
+        "dist/themes/default/default.min.css",
+        "dist/themes/dark/dark.min.css",
+        "dist/themes/mobile/mobile.min.css",
+        "src/arpadroid.config.js",
+        "custom-elements.json",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE"
+    ],
     "scripts": {
         "build": "arpadroid-build --minify",
         "clean": "arpadroid-clean",
         "dev": "arpadroid-build --watch --storybook",
+        "lint": "arpadroid-lint src",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
         "initialize": "arpadroid-initialize",
-        "check:types": "arpadroid-check-types"
+        "check:types": "arpadroid-check-types",
+        "prepublishOnly": "npm run clean && npm install --dry-run=false && npm run build && npm run check:types && npm run lint && npm test"
     },
     "repository": {
         "type": "git",
@@ -33,25 +66,33 @@
     },
     "keywords": [
         "web-components",
-        "list interfaces",
-        "library"
+        "lists",
+        "pagination",
+        "search",
+        "custom-elements"
     ],
-    "author": "Andres Vaquero @arpadroid <web.andresvaquero@gmail.com>",
+    "author": "Andres Vaquero / @arpadroid",
     "license": "MIT",
     "bugs": {
         "url": "https://github.com/arpadroid/lists/issues"
     },
     "homepage": "https://github.com/arpadroid/lists#readme",
+    "engines": {
+        "node": ">=22.22.0",
+        "npm": ">=10.9.3"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
     "devDependencies": {
-        "@babel/preset-env": "^8.1.5"
+        "@arpadroid/context": "^0.0.2",
+        "@arpadroid/services": "^0.0.2",
+        "@babel/preset-env": "^8.1.5",
+        "@arpadroid/module": "file:../module"
     },
     "peerDependencies": {
-        "@arpadroid/context": "file:../context",
-        "@arpadroid/i18n": "file:../i18n",
-        "@arpadroid/module": "file:../module",
-        "@arpadroid/resources": "file:../resources",
-        "@arpadroid/services": "file:../services",
-        "@arpadroid/tools": "file:../tools",
-        "@arpadroid/ui": "file:../ui"
+        "@arpadroid/resources": "^0.0.1",
+        "@arpadroid/tools": "^0.1.1",
+        "@arpadroid/ui": "^0.0.2"
     }
 }

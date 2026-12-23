@@ -111,16 +111,18 @@ class List extends ArpaElement {
 
     /**
      * Sets the configuration for the component.
-     * @param {ListConfigType} config
+     * @param {ListConfigType} [config]
      * @returns {ListConfigType}
-     * @throws {Error} If the component has no id.
+     * @throws {Error} If an explicit config has no id.
      */
-    setConfig(config = {}) {
-        config.id = config.id || this.id;
-        if (!config.id) {
+    setConfig(config) {
+        const isInitializing = typeof config === 'undefined';
+        const nextConfig = config || {};
+        nextConfig.id = nextConfig.id || this.id;
+        if (!isInitializing && !nextConfig.id) {
             throw new Error('List component must have an id.');
         }
-        super.setConfig(config);
+        super.setConfig(nextConfig);
         return this._config;
     }
 
