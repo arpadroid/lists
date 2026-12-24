@@ -85,13 +85,13 @@
         "access": "public"
     },
     "devDependencies": {
-        "@arpadroid/context": "^0.0.2",
         "@arpadroid/module": "file:../module",
-        "@arpadroid/services": "^0.0.2",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
+        "@arpadroid/context": "^0.0.2",
         "@arpadroid/resources": "^0.0.2",
+        "@arpadroid/services": "^0.0.2",
         "@arpadroid/tools": "^0.1.2",
         "@arpadroid/ui": "^0.0.2"
     }
