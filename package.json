@@ -1,6 +1,6 @@
 {
     "name": "@arpadroid/lists",
-    "version": "0.0.1",
+    "version": "1.1.0",
     "description": "Web components for searchable, paginated, data-backed lists and tags",
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
@@ -85,22 +85,23 @@
         "access": "public"
     },
     "devDependencies": {
-        "@arpadroid/context": "^0.0.3",
-        "@arpadroid/i18n": "^1.0.8",
+        "@arpadroid/context": "^1.1.0",
+        "@arpadroid/i18n": "^1.1.0",
         "@arpadroid/module": "file:../module",
-        "@arpadroid/resources": "^0.0.2",
-        "@arpadroid/services": "^0.0.2",
-        "@arpadroid/signals": "^0.0.2",
-        "@arpadroid/tools": "^0.1.2",
-        "@arpadroid/tools-iso": "^0.0.4",
-        "@arpadroid/ui": "^0.0.2",
+        "@arpadroid/resources": "^1.1.0",
+        "@arpadroid/services": "^1.1.0",
+        "@arpadroid/signals": "^1.1.0",
+        "@arpadroid/tools": "^1.1.0",
+        "@arpadroid/tools-iso": "^1.1.0",
+        "@arpadroid/ui": "^1.1.0",
         "@babel/preset-env": "^8.1.5"
     },
     "peerDependencies": {
-        "@arpadroid/context": "^0.0.3",
-        "@arpadroid/resources": "^0.0.2",
-        "@arpadroid/services": "^0.0.2",
-        "@arpadroid/tools": "^0.1.2",
-        "@arpadroid/ui": "^0.0.2"
+        "@arpadroid/context": "^1.1.0",
+        "@arpadroid/i18n": "^1.1.0",
+        "@arpadroid/resources": "^1.1.0",
+        "@arpadroid/services": "^1.1.0",
+        "@arpadroid/tools": "^1.1.0",
+        "@arpadroid/ui": "^1.1.0"
     }
 }
