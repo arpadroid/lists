@@ -103,5 +103,8 @@
         "@arpadroid/services": "^1.1.0",
         "@arpadroid/tools": "^1.1.0",
         "@arpadroid/ui": "^1.1.0"
+    },
+    "allowScripts": {
+        "file:../../../module": true
     }
 }
