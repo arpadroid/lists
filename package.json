@@ -52,13 +52,16 @@
     "scripts": {
         "build": "arpadroid-build --minify",
         "clean": "arpadroid-clean",
+        "clean:projects": "arpadroid-clean-projects",
+        "install:projects": "arpadroid-install-projects",
+        "update:projects": "arpadroid-update-projects",
         "dev": "arpadroid-build --watch --storybook",
         "lint": "arpadroid-lint src",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
         "initialize": "arpadroid-initialize",
         "check:types": "arpadroid-check-types",
-        "prepublishOnly": "npm run clean && npm install --dry-run=false && npm run build && npm run check:types && npm run lint && npm test"
+        "prepublishOnly": "arpadroid-prepublish"
     },
     "repository": {
         "type": "git",
