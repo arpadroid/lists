@@ -1,6 +1,6 @@
 /**
  * @typedef {import('./tagItem/tagItem.js').TagItemConfigType} TagItemConfigType
- * @typedef {import('../../list/list.types').ListConfigType} ListConfigType
+ * @typedef {import('../../list/list.types.js').ListConfigType} ListConfigType
  * @typedef {import('./tagList.types.js').TagListConfigType} TagListConfigType
  */
 import { defineCustomElement, dummyListener, dummySignal, mergeObjects, observerMixin } from '@arpadroid/tools';

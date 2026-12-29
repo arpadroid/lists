@@ -1,12 +1,12 @@
 /**
  * @typedef {import('@arpadroid/ui').ArpaElementContentNodeType} ArpaElementContentNodeType
- * @typedef {import('./listItem.types').ListItemConfigType} ListItemConfigType
+ * @typedef {import('./listItem.types.js').ListItemConfigType} ListItemConfigType
  * @typedef {import('../list/list.js').default} List
  * @typedef {import('@arpadroid/resources').ListResource} ListResource
  * @typedef {import('@arpadroid/resources').ListFilter} ListFilter
  * @typedef {import('@arpadroid/ui').Image} ArpaImage
- * @typedef {import('./listItem.types').ListItemImageSizeType} ListItemImageSizeType
- * @typedef {import('../lists/tagList/tagItem/tagItem.types').TagItemConfigType} TagItemConfigType
+ * @typedef {import('./listItem.types.js').ListItemImageSizeType} ListItemImageSizeType
+ * @typedef {import('../lists/tagList/tagItem/tagItem.types.js').TagItemConfigType} TagItemConfigType
  */
 
 import { ArpaElement, applyTemplate, getArpaElementMatch } from '@arpadroid/ui';

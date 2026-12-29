@@ -1,6 +1,6 @@
 /**
  * @typedef {import('@arpadroid/ui').IconButton} IconButton
- * @typedef {import('./tagItem.types').TagItemConfigType} TagItemConfigType
+ * @typedef {import('./tagItem.types.js').TagItemConfigType} TagItemConfigType
  * @typedef {import('../tagList.js').default} TagList
  */
 

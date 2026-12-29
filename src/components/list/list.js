@@ -2,9 +2,9 @@
  * @typedef {import('@arpadroid/resources').ListResourceItemType} ListResourceItemType
  * @typedef {import('@arpadroid/ui').Pager} Pager
  * @typedef {import('@arpadroid/ui').ArpaElementTemplateType} ArpaElementTemplateType
- * @typedef {import('./list.types').ListConfigType} ListConfigType
- * @typedef {import('../listItem/listItem.types').ListItemConfigType} ListItemConfigType
- * @typedef {import('../listItem/listItem.types').ListItemImageSizeType} ListItemImageSizeType
+ * @typedef {import('./list.types.js').ListConfigType} ListConfigType
+ * @typedef {import('../listItem/listItem.types.js').ListItemConfigType} ListItemConfigType
+ * @typedef {import('../listItem/listItem.types.js').ListItemImageSizeType} ListItemImageSizeType
  */
 
 import { ArpaElement, getArpaElementWithTag, getTemplateAttributes } from '@arpadroid/ui';

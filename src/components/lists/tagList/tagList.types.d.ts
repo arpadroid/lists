@@ -1,5 +1,5 @@
-import { ListConfigType } from '../../list/list.types';
-import TagItem from './tagItem/tagItem';
+import { ListConfigType } from '../../list/list.types.js';
+import TagItem from './tagItem/tagItem.js';
 
 export type TagListConfigType = ListConfigType & {
     onDelete?: OnDeleteCallbackType;

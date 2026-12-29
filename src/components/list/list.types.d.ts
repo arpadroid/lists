@@ -1,6 +1,6 @@
 import type { ListResource } from '@arpadroid/resources';
 import type ListItem from '../listItem/listItem.js';
-import type { ListItemConfigType, ListItemImageTypes } from '../listItem/listItem.types';
+import type { ListItemConfigType, ListItemImageTypes } from '../listItem/listItem.types.js';
 import type { ArpaElementConfigType } from '@arpadroid/ui';
 import type { ListResourceItemType } from './list.js';
 

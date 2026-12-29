@@ -1,7 +1,7 @@
-import List from '../list/list';
-import ListItem from './listItem';
+import List from '../list/list.js';
+import ListItem from './listItem.js';
 import { ArpaElementConfigType, ArpaElementContentType, ImageConfigType } from '@arpadroid/ui';
-import { TagItemConfigType } from '../lists/tagList/tagItem/tagItem.types';
+import { TagItemConfigType } from '../lists/tagList/tagItem/tagItem.types.js';
 import { ListResourceItemNodeType } from '@arpadroid/resources';
 
 export type ListItemConfigType = ArpaElementConfigType & {
