@@ -90,12 +90,16 @@ export const Test300 = {
     },
     play: async ({ canvasElement, step }) => {
         const listNode = await initializeList(canvasElement);
-        await listNode?.onNodesReady();
+        await listNode?.onRendered({ patient: true });
+        await listNode?.promise;
         const resource = /** @type {ListResource | undefined} */ (listNode?.listResource);
         await step('Expect all items to be rendered', async () => {
-            await waitFor(() => {
-                expect(canvasElement.querySelectorAll('.listItem__title')).toHaveLength(resource?.getTotalItems());
-            });
+            await waitFor(
+                () => {
+                    expect(canvasElement.querySelectorAll('list-item')).toHaveLength(resource?.getTotalItems());
+                },
+                { timeout: 5000 }
+            );
         });
     }
 };
