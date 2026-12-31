@@ -68,7 +68,7 @@ export const EmptyList = {
         return html`<arpa-list ${attrString(args)}></arpa-list>`;
     },
     play: async ({ step, canvas }) => {
-        step('Renders an empty list', async () => {
+        await step('Renders an empty list', async () => {
             await waitFor(() => {
                 expect(canvas.getByText('Empty List')).toBeInTheDocument();
                 expect(canvas.getByText('No items found.')).toBeInTheDocument();
